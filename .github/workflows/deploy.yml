@@ -2,7 +2,7 @@ name: Deploy to leonwerd.com
 
 # Runs when files in site/ change on main, or by hand from the Actions tab.
 # Changes are prepared on the "draft" branch and only reach main after Leon
-# approves them in chat with the phrase "Publish Leon Werd Now".
+# approves them in chat with the phrase "Go Live Now".
 # The SiteGround key is stored only in the "production" environment, which
 # accepts deploys from main only, so the draft branch can never go live.
 on:

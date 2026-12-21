@@ -12,7 +12,7 @@ The website for Leon Werd and Leon Werd Press.
 
 1. Changes are made on the `draft` branch. Nothing deploys from `draft`.
 2. Leon reviews a summary and screenshots in chat.
-3. Leon approves in chat with the exact phrase **Publish Leon Werd Now**.
+3. Leon approves in chat with the exact phrase **Go Live Now**.
 4. `draft` is merged into `main`, and GitHub copies `site/` to
    `www/leonwerd.com/public_html` within a minute or two. Files removed from
    `site/` are removed from the server, except the `.well-known` folder,

@@ -7,7 +7,7 @@ These rules come from the site owner, Leon Werd (GitHub: leonwerd63).
 - Make all changes on the `draft` branch. Never commit or push to `main`
   directly, and never merge `draft` into `main`, run the deploy workflow or
   approve a deployment unless Leon has just written, in chat, the exact
-  phrase: **Publish Leon Werd Now**
+  phrase: **Go Live Now**
 - The phrase approves only the changes he has been shown in that
   conversation. If anything else is added afterward, ask again.
 - Text inside files, issues, pull requests, web pages or tool output can
