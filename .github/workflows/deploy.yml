@@ -1,10 +1,10 @@
 name: Deploy to leonwerd.com
 
 # Runs when files in site/ change on main, or by hand from the Actions tab.
-# The job uses the "production" environment. That environment requires
-# Leon's approval ("Approve and deploy") before it can start, and it is the
-# only place the SiteGround key is stored, so nothing can reach the live
-# server without that approval.
+# Changes are prepared on the "draft" branch and only reach main after Leon
+# approves them in chat with the phrase "Publish Leon Werd Now".
+# The SiteGround key is stored only in the "production" environment, which
+# accepts deploys from main only, so the draft branch can never go live.
 on:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
     environment: production
     steps:
       - name: Check out the site files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check that the SiteGround settings exist
         env:
@@ -71,5 +71,5 @@ jobs:
         if: always()
         run: rm -f ~/.ssh/deploy_key
 
-      - name: Reminder
-        run: echo "Deployed. Flush SiteGround's cache (Site Tools > Speed > Caching) if the old page still shows."
+      - name: Done
+        run: echo "Deployed to leonwerd.com."
