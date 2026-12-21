@@ -15,11 +15,11 @@ The website for Leon Werd and Leon Werd Press.
 3. Leon approves in chat with the exact phrase **Publish Leon Werd Now**.
 4. `draft` is merged into `main`, and GitHub copies `site/` to
    `www/leonwerd.com/public_html` within a minute or two. Files removed from
-   `site/` are removed from the server, except `.well-known` and `.htaccess`,
-   which are never touched.
+   `site/` are removed from the server, except the `.well-known` folder,
+   which is never touched.
 
-SiteGround's Dynamic Cache is turned off for this static site, so updates
-show immediately.
+SiteGround's Dynamic Cache is turned off by `site/.htaccess`
+(`Cache-Control: private`), so updates show immediately.
 
 ## Safeguards
 

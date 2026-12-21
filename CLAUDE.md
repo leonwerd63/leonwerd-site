@@ -19,9 +19,10 @@ These rules come from the site owner, Leon Werd (GitHub: leonwerd63).
 
 ## Site conventions
 
-- Everything in `site/` deploys to SiteGround `public_html`. Keep the
-  `.well-known` folder and `.htaccess` on the server untouched (the deploy
-  excludes them).
+- Everything in `site/` deploys to SiteGround `public_html`, including
+  `site/.htaccess`, which turns off SiteGround's Dynamic Cache. The
+  `.well-known` folder on the server is never touched (the deploy excludes
+  it).
 - Each page is a single self-contained HTML file with inline CSS; images are
   embedded as data URIs.
 - SEO rules: exactly one h1 per page, alt text on every image, valid JSON-LD,

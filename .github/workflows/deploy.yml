@@ -61,9 +61,10 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
           # --delete removes files that are no longer in site/,
-          # but .well-known and .htaccess on the server are always kept.
+          # but the .well-known folder on the server is always kept.
+          # .htaccess is managed in site/ (it turns off the dynamic cache).
           rsync -rlvz --delete \
-            --exclude='.well-known/' --exclude='.htaccess' \
+            --exclude='.well-known/' \
             -e "ssh -i $HOME/.ssh/deploy_key -p 18765 -o StrictHostKeyChecking=yes" \
             site/ "$SSH_USER@$SSH_HOST:www/leonwerd.com/public_html/"
 

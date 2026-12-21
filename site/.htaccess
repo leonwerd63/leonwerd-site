@@ -1,0 +1,6 @@
+# Turn off SiteGround's Dynamic Cache for this static site, so updates
+# show up as soon as they are deployed (SiteGround's recommended method
+# for non-WordPress sites).
+<IfModule mod_headers.c>
+Header set Cache-Control "private"
+</IfModule>
