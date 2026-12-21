@@ -1,0 +1,75 @@
+name: Deploy to leonwerd.com
+
+# Runs when files in site/ change on main, or by hand from the Actions tab.
+# The job uses the "production" environment. That environment requires
+# Leon's approval ("Approve and deploy") before it can start, and it is the
+# only place the SiteGround key is stored, so nothing can reach the live
+# server without that approval.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out the site files
+        uses: actions/checkout@v4
+
+      - name: Check that the SiteGround settings exist
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          missing=""
+          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing SSH_PRIVATE_KEY"
+          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST"
+          [ -n "$SSH_USER" ] || missing="$missing SSH_USER"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing production secrets:$missing"
+            exit 1
+          fi
+
+      - name: Prepare the SiteGround key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key > /dev/null
+          fi
+          ssh-keyscan -p 18765 -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload to public_html
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          # --delete removes files that are no longer in site/,
+          # but .well-known and .htaccess on the server are always kept.
+          rsync -rlvz --delete \
+            --exclude='.well-known/' --exclude='.htaccess' \
+            -e "ssh -i $HOME/.ssh/deploy_key -p 18765 -o StrictHostKeyChecking=yes" \
+            site/ "$SSH_USER@$SSH_HOST:www/leonwerd.com/public_html/"
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Reminder
+        run: echo "Deployed. Flush SiteGround's cache (Site Tools > Speed > Caching) if the old page still shows."
