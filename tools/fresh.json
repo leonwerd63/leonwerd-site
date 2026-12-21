@@ -1,0 +1,9 @@
+{
+  "_note": "The 'Fresh off the press' section on the home page. Newest first; the first 4 are shown. Covers live in tools/covers/. Rebuild with: python3 tools/fresh_build.py",
+  "books": [
+    {"title": "The Voices of the Bible", "kind": "Hardcover gift edition", "label": "Gift Collection", "cover": "voices-of-the-bible-hardcover.png", "url": "https://a.co/d/08Dvua5g"},
+    {"title": "Wisdom & Poetry", "kind": "Hardcover gift edition", "label": "Gift Collection", "cover": "wisdom-and-poetry-hardcover.png", "url": "https://a.co/d/0hPiULBm"},
+    {"title": "John", "kind": "Paperback", "label": "Word Search & Trivia", "cover": "john.png", "url": "https://a.co/d/06R6J158"},
+    {"title": "Luke", "kind": "Paperback", "label": "Word Search & Trivia", "cover": "luke.png", "url": "https://a.co/d/0dhNprBg"}
+  ]
+}
