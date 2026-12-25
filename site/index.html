@@ -206,7 +206,6 @@ nav ul a:hover{background:var(--line)}
 .intro h1{font-size:clamp(42px,6.4vw,78px);line-height:1;font-weight:800;max-width:14em}
 .intro h1 .kick{display:block;font:600 clamp(19px,2.2vw,28px)/1.25 Barlow,system-ui,sans-serif;color:var(--ink);margin-bottom:14px}
 .intro p{font-size:19px;color:var(--soft);max-width:34em;margin:20px 0 28px}
-.intro p.motto{font:700 clamp(20px,2.1vw,26px)/1.2 Bitter,Georgia,serif;color:var(--ink);margin:22px 0 0}.intro p.motto+p{margin-top:12px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .btn.p{background:var(--navy);color:#f5efe4}.btn.p:hover{background:#22395a}
 :root[data-theme=dark] .btn.p{background:var(--gold);color:#14233a}
@@ -234,7 +233,6 @@ nav ul a:hover{background:var(--line)}
   </nav>
   <div class="intro">
     <h1><span class="kick">Books and gear for curious minds, old souls, and wise guys.</span> Take our werd for it.</h1>
-    <p class="motto">Rise. Shine. Give thanks.</p>
     <p>Puzzles to solve, trivia to master, and advice worth taking (mostly).</p>
     <div class="ctas">
       <a class="btn p" href="https://www.amazon.com/author/leonwerd" rel="noopener">Shop Books</a>
@@ -481,7 +479,7 @@ nav ul a:hover{background:var(--line)}
 #about .logo{border-radius:3px}
 @media(prefers-color-scheme:dark){#about .logo{background:none}}#about h2{margin-bottom:16px}
 #about p{margin:0 0 14px;max-width:36em}
-#about .sig{font:700 20px Bitter,serif;margin:20px 0 0}
+#about .motto{font:700 clamp(20px,2.1vw,26px)/1.2 Bitter,Georgia,serif;margin:24px 0 0}#about .sig{font:700 20px Bitter,serif;margin:10px 0 0}
 @media(max-width:760px){#about .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band" id="about">
@@ -493,6 +491,7 @@ nav ul a:hover{background:var(--line)}
       <p>Side effects may include late nights (the puzzles), deep thoughts (the books), and conversations with total strangers (the gear).</p>
       <p>Every order is printed just for you.<br>Can't decide? Buy them all. Problem solved.</p>
       
+      <p class="motto">Rise. Shine. Give thanks.</p>
       <p class="sig">~ Leon Werd</p>
     </div>
   </div>
