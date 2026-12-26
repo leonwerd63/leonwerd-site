@@ -438,7 +438,7 @@ nav ul a:hover{background:var(--line)}
 </section>
 
 <style>
-.vols{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vols{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:14px}
 .vol{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:4px;padding:14px 18px}
 .vol.on{border-left-color:var(--gold)}
 .vn{font:800 22px/1 Bitter,serif;color:var(--soft);min-width:1.6em}
@@ -446,7 +446,7 @@ nav ul a:hover{background:var(--line)}
 .vol b{font-size:13px;font-weight:700;padding:4px 10px;border-radius:3px;white-space:nowrap;background:var(--line);color:var(--ink)}
 .vol.on b{background:var(--gold);color:#16283f}
 .vbuy{font-size:14px;font-weight:700;padding:8px 14px;border-radius:3px;white-space:nowrap;background:var(--gold);color:#16283f;text-decoration:none}.vbuy:hover{background:#ddb24a}
-@media(max-width:760px){.vols{grid-template-columns:1fr}}
+@media(max-width:760px){.vols{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 </style>
 <section class="band" id="volumes">
   <div class="wrap">
