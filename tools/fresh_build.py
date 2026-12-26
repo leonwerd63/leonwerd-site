@@ -58,7 +58,7 @@ def build():
             f'<p class="av">{CHECK}Available now</p>'
             f'<a class="fbtn" href="{bk["url"]}" rel="noopener">Get it on Amazon</a></li>')
     return ('<!--fresh:start-->\n' + CSS + '\n<section class="band" id="fresh">\n  <div class="wrap">\n'
-            '    <div class="top"><div><h2>Fresh off the press.</h2>'
+            '    <div class="top"><div><h2>Fresh o<span style="letter-spacing:.05em">f</span>f the press.</h2>'
             '<p>The latest from Leon Werd, just landed on Amazon.</p></div>'
             '<a href="#catalog">See every title</a></div>\n'
             '    <ul class="fgrid">' + ''.join(items) + '</ul>\n  </div>\n</section>\n<!--fresh:end-->\n')
